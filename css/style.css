@@ -1,0 +1,353 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Meiryo", sans-serif;
+  background: #eef3ee;
+  color: #333;
+}
+.wrap {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: #fff;
+}
+button { font-family: inherit; cursor: pointer; }
+.hidden { display: none !important; }
+
+/* ===== 入室画面 ===== */
+#login { padding: 40px 24px; text-align: center; }
+#login h1 { font-size: 24px; margin: 0 0 4px; color: #3f8f6b; }
+#login .lead { font-size: 13px; color: #888; margin: 0 0 28px; line-height: 1.6; }
+#login label {
+  display: block;
+  text-align: left;
+  font-size: 13px;
+  margin: 18px 0 6px;
+  color: #666;
+}
+#login input {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: 2px solid #eee;
+  border-radius: 12px;
+}
+#login input:focus { outline: none; border-color: #3f8f6b; }
+.roles { display: flex; gap: 10px; }
+.roles button {
+  flex: 1;
+  padding: 14px 0;
+  font-size: 15px;
+  border: 2px solid #eee;
+  background: #fff;
+  border-radius: 12px;
+}
+.roles button.on { border-color: #3f8f6b; background: #e9f5ef; font-weight: bold; }
+.main-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff;
+  background: #3f8f6b;
+  border: none;
+  border-radius: 12px;
+}
+.main-btn:disabled { background: #c9d8cf; cursor: default; }
+#enter { margin-top: 32px; }
+.note { font-size: 11px; color: #aaa; margin-top: 16px; }
+
+/* ===== 共通ヘッダー ===== */
+.header {
+  background: #3f8f6b;
+  color: #fff;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.header .title { font-weight: bold; }
+.header .sub { font-size: 12px; opacity: 0.85; }
+.header button {
+  background: rgba(255,255,255,0.22);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+.section { padding: 14px; }
+.section h2 { font-size: 15px; margin: 0 0 10px; color: #3f8f6b; }
+
+/* ===== こども：そだてるキャラ ===== */
+#pet {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #fffbea;
+  border-bottom: 1px solid #f3e7b5;
+  position: relative;
+  overflow: hidden;
+}
+#pet-face { font-size: 48px; line-height: 1; display: inline-block; }
+#pet-face.bounce { animation: bounce 0.6s ease; }
+#pet-face.evolve { animation: evolve 1.2s ease; }
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  40% { transform: translateY(-12px); }
+}
+@keyframes evolve {
+  0% { transform: scale(1) rotate(0); }
+  30% { transform: scale(1.35) rotate(-10deg); }
+  60% { transform: scale(0.8) rotate(10deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+#pet .info { flex: 1; font-size: 12px; color: #8a7a3a; }
+#pet .pname { font-size: 15px; font-weight: bold; color: #6b5a1e; }
+#pet .bar { height: 8px; background: #f3e7b5; border-radius: 4px; margin: 4px 0 2px; overflow: hidden; }
+#pet .bar div { height: 100%; background: #f0b429; border-radius: 4px; transition: width 0.5s; }
+#pet-msg {
+  position: absolute;
+  left: 0; right: 0; top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  color: #e07a3f;
+  background: rgba(255,251,234,0.94);
+  padding: 12px 0;
+  display: none;
+}
+.heart {
+  position: absolute;
+  left: 34px;
+  bottom: 12px;
+  font-size: 22px;
+  animation: floatup 1.4s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes floatup {
+  0% { transform: translateY(0) scale(0.6); opacity: 1; }
+  100% { transform: translateY(-60px) scale(1.3); opacity: 0; }
+}
+
+/* ===== こども：きょうのカード ===== */
+.q { margin-bottom: 18px; }
+.q .qt { font-size: 14px; font-weight: bold; margin-bottom: 8px; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices button {
+  border: 2px solid #eee;
+  background: #fff;
+  border-radius: 14px;
+  padding: 8px 10px;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 72px;
+}
+.choices button .em { font-size: 28px; line-height: 1.2; }
+.choices button.on { border-color: #f0b429; background: #fff8dc; }
+#c-note {
+  width: 100%;
+  border: 2px solid #eee;
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  resize: none;
+}
+#c-note:focus { outline: none; border-color: #f0b429; }
+
+/* カード（こども・おや共通の見た目） */
+.card {
+  background: #fffdf4;
+  border: 1px solid #f3e7b5;
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.card .date { font-size: 12px; color: #a08f50; margin-bottom: 4px; }
+.card .faces { font-size: 15px; }
+.card .faces span { margin-right: 10px; }
+.card .text { margin-top: 6px; white-space: pre-wrap; word-break: break-word; line-height: 1.6; }
+.card .reply {
+  margin-top: 8px;
+  display: inline-block;
+  background: #e9f5ef;
+  color: #2f7556;
+  border-radius: 10px;
+  padding: 3px 10px;
+  font-size: 13px;
+}
+.card .actions { margin-top: 8px; display: flex; gap: 8px; }
+.sub-btn {
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 10px;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: #666;
+}
+.sub-btn.danger:hover { color: #d04040; border-color: #d04040; }
+
+/* 課題1：表示領域を決めて、はみ出たらスクロール */
+.scroll-area { max-height: 320px; overflow-y: auto; padding-right: 4px; }
+.empty { text-align: center; color: #bbb; font-size: 13px; padding: 20px 0; }
+
+/* ===== おや：タブ ===== */
+.tabs { display: flex; border-bottom: 1px solid #e3ece6; }
+.tabs button {
+  flex: 1;
+  padding: 12px 0;
+  border: none;
+  background: #fff;
+  font-size: 14px;
+  color: #888;
+  border-bottom: 3px solid transparent;
+}
+.tabs button.on { color: #3f8f6b; border-bottom-color: #3f8f6b; font-weight: bold; }
+
+/* ===== おや：サイン ===== */
+.alert {
+  background: #fff4e5;
+  border-left: 4px solid #f0a040;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+.calm { font-size: 13px; color: #888; margin-bottom: 12px; }
+
+/* ===== おや：カレンダー ===== */
+.cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.cal-head b { font-size: 15px; }
+.cal-head button { border: none; background: #f0f5f2; border-radius: 8px; padding: 4px 12px; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal .wd { text-align: center; font-size: 11px; color: #999; padding-bottom: 2px; }
+.cal .day {
+  aspect-ratio: 1 / 1.1;
+  border-radius: 10px;
+  background: #f7faf8;
+  border: 2px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #999;
+  cursor: pointer;
+}
+.cal .day .em { font-size: 22px; line-height: 1.1; }
+.cal .day.blank { background: none; cursor: default; }
+.cal .day.today { border-color: #3f8f6b; }
+.cal .day.sel { background: #e9f5ef; }
+.cal .day.hard { background: #fff1e6; }
+.legend { font-size: 11px; color: #999; margin-top: 6px; }
+
+#detail { margin-top: 14px; }
+
+.react-btns, .attend-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.react-btns button, .attend-btns button {
+  border: 1px dashed #cfd9d3;
+  background: #fff;
+  border-radius: 12px;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+.react-btns button.on, .attend-btns button.on { border-style: solid; border-color: #3f8f6b; background: #e9f5ef; color: #2f7556; }
+
+/* ===== おや：メモ ===== */
+.tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.tags button {
+  border: 1px solid #d5e6dc;
+  background: #fff;
+  border-radius: 14px;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+.tags button.on { background: #3f8f6b; color: #fff; border-color: #3f8f6b; }
+#n-text {
+  width: 100%;
+  border: 2px solid #eee;
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  resize: none;
+  margin-bottom: 8px;
+}
+#n-text:focus { outline: none; border-color: #3f8f6b; }
+.memo {
+  border-left: 4px solid #3f8f6b;
+  background: #f7faf8;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  border-radius: 0;
+}
+.memo .meta { font-size: 11px; color: #999; display: flex; justify-content: space-between; }
+.memo .tag { font-size: 12px; color: #2f7556; }
+.memo .text { white-space: pre-wrap; word-break: break-word; margin-top: 2px; line-height: 1.6; }
+.memo .del { border: none; background: none; color: #bbb; font-size: 11px; padding: 0; }
+.memo .del:hover { color: #d04040; }
+.private { font-size: 11px; color: #999; margin: -4px 0 10px; }
+
+/* ===== おや：カレンダーの出席マーク ===== */
+.cal .day .att { font-size: 10px; color: #3f8f6b; font-weight: bold; min-height: 12px; }
+
+/* ===== おや：お知らせ（そうだんしたい） ===== */
+.alert.talk { background: #fdecef; border-left-color: #e0607a; }
+
+/* ===== おや：その日のメモ ===== */
+#memo-box { margin-top: 10px; background: #f7faf8; border-color: #dde8e1; }
+#memo-box textarea { background: #fff; }
+.day-memo { border-left: 3px solid #3f8f6b; padding: 4px 10px; margin-bottom: 8px; background: #fff; }
+.day-memo .meta { font-size: 11px; color: #999; display: flex; justify-content: space-between; }
+.day-memo .text { white-space: pre-wrap; word-break: break-word; line-height: 1.6; }
+.del { border: none; background: none; color: #bbb; font-size: 11px; padding: 0; }
+.del:hover { color: #d04040; }
+
+/* ===== おや：グラフ（積み上げ棒） ===== */
+.bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 8px;
+  height: 170px;
+  padding: 0 4px;
+  border-bottom: 1px solid #ddd;
+}
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.bar-col .total { font-size: 11px; color: #999; margin-bottom: 2px; }
+.bar-stack {
+  width: 100%;
+  max-width: 44px;
+  display: flex;
+  flex-direction: column-reverse;   /* 下から積み上げる */
+  border-radius: 6px 6px 0 0;
+  overflow: hidden;
+}
+.bar-stack div { width: 100%; }
+.bar-labels { display: flex; justify-content: space-around; gap: 8px; padding: 4px 4px 0; }
+.bar-labels div { flex: 1; text-align: center; font-size: 12px; color: #666; }
+.bar-labels .nw { font-size: 11px; color: #c0603a; min-height: 14px; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: #777; margin-top: 12px; }
+.chart-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 10px; height: 10px;
+  border-radius: 2px;
+  margin-right: 4px;
+  vertical-align: -1px;
+  background: var(--c);
+}
+.insight {
+  margin-top: 10px;
+  background: #f7faf8;
+  border-left: 4px solid #3f8f6b;
+  padding: 8px 12px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.insight .small { font-size: 11px; color: #999; }

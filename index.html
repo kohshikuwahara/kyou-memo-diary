@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>きょうの様子メモ</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ============ 入室画面 ============ -->
+  <div id="login">
+    <h1>きょうの様子メモ</h1>
+    <p class="lead">親子でつける、1日1枚の交換日記。<br>小さな変化に、早く気づけるように。</p>
+
+    <label>あなたは？</label>
+    <div class="roles">
+      <button data-role="child">🧒 こども</button>
+      <button data-role="parent">👩 おや</button>
+    </div>
+
+    <label for="uname" id="uname-label">なまえ</label>
+    <input type="text" id="uname" placeholder="たろう">
+
+    <div id="child-name-box" class="hidden">
+      <label for="childname">こどものなまえ（こどもが入れたなまえと同じにしてください）</label>
+      <input type="text" id="childname" placeholder="たろう">
+    </div>
+
+    <label for="family">家族のあいことば（親子で同じものを入れてください）</label>
+    <input type="text" id="family" placeholder="例：testfamily">
+
+    <button id="enter" class="main-btn">はじめる</button>
+    <p class="note">※練習用です。本当の名前や出来事は入れないでください</p>
+  </div>
+  <!--/ 入室画面 -->
+
+
+  <!-- ============ こどもの画面 ============ -->
+  <div id="child-view" class="hidden">
+    <div class="header">
+      <div>
+        <div class="title">きょうの様子メモ</div>
+        <div class="sub" id="c-sub"></div>
+      </div>
+      <button class="leave">でる</button>
+    </div>
+
+    <!-- そだてるキャラ -->
+    <div id="pet">
+      <span id="pet-face">🥚</span>
+      <div class="info">
+        <div class="pname" id="pet-name">たまご</div>
+        <div class="bar"><div id="pet-bar" style="width:0%"></div></div>
+        <div id="pet-next"></div>
+        <div>💖 おうちの人からのハート × <span id="pet-hearts">0</span></div>
+      </div>
+      <div id="pet-msg"></div>
+    </div>
+
+    <!-- きょうのカード（入力） -->
+    <div class="section" id="c-form">
+      <h2 id="c-form-title">きょうのカード</h2>
+      <div class="q">
+        <div class="qt">きょうの きもちは？</div>
+        <div class="choices" id="c-mood"></div>
+      </div>
+      <div class="q">
+        <div class="qt">がっこうのこと、いま どうおもう？</div>
+        <div class="choices" id="c-school"></div>
+      </div>
+      <div class="q">
+        <div class="qt">ひとこと（かかなくても だいじょうぶ）</div>
+        <textarea id="c-note" rows="2" placeholder="なにか あったら かいてね"></textarea>
+      </div>
+      <button id="c-send" class="main-btn" disabled>おくる</button>
+    </div>
+
+    <!-- きょうのカード（送ったあと） -->
+    <div class="section hidden" id="c-today">
+      <h2>きょうのカード ✅</h2>
+      <div id="c-today-card"></div>
+    </div>
+
+    <!-- これまでのカード -->
+    <div class="section">
+      <h2>これまでの カード</h2>
+      <div class="scroll-area" id="c-list"></div>
+    </div>
+  </div>
+  <!--/ こどもの画面 -->
+
+
+  <!-- ============ おやの画面 ============ -->
+  <div id="parent-view" class="hidden">
+    <div class="header">
+      <div>
+        <div class="title" id="p-title"></div>
+        <div class="sub" id="p-sub"></div>
+      </div>
+      <button class="leave">でる</button>
+    </div>
+
+    <div class="tabs">
+      <button data-tab="today" class="on">📅 きょう</button>
+      <button data-tab="review">📊 ふりかえり</button>
+    </div>
+
+    <!-- タブ1：きょう（毎日使う） -->
+    <div class="section" id="tab-today">
+      <div id="signs"></div>
+      <div class="cal-head">
+        <button id="prev">‹</button>
+        <b id="cal-month"></b>
+        <button id="next">›</button>
+      </div>
+      <div class="cal" id="cal"></div>
+      <div class="legend">
+        オレンジの日 ＝「かなしい・つらい」「いきたくない」「そうだんしたい」のどれかがあった日<br>
+        日付の下の文字は出席：◯＝行けた　遅＝遅刻　別＝別室　早＝早退　休＝休み
+      </div>
+
+      <!-- 選んだ日のカード・出席・メモ -->
+      <div id="detail"></div>
+
+      <div class="card" id="memo-box">
+        <div class="date" id="memo-title"></div>
+        <div id="day-memos"></div>
+        <div class="tags" id="n-tags"></div>
+        <textarea id="n-text" rows="3" placeholder="何があったか（学校と話すときに役立ちます）"></textarea>
+        <button id="n-send" class="main-btn">この日のメモを記録する</button>
+      </div>
+    </div>
+
+    <!-- タブ2：ふりかえり（ときどき見返す） -->
+    <div class="section hidden" id="tab-review">
+      <h2>曜日ごとの様子（直近4週間）</h2>
+      <div id="week-chart"></div>
+      <div id="week-insight"></div>
+
+      <h2 style="margin-top:24px">週ごとの推移（直近6週間）</h2>
+      <div id="trend-chart"></div>
+
+      <div class="chart-legend" id="chart-legend"></div>
+
+      <h2 style="margin-top:24px">これまでのメモ 🔒</h2>
+      <div class="scroll-area" id="n-list"></div>
+    </div>
+  </div>
+  <!--/ おやの画面 -->
+
+</div>
+
+
+<!-- JQuery -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<!-- JQuery -->
+
+
+<!--** 以下Firebase **-->
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>
